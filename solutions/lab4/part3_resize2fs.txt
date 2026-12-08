@@ -1,0 +1,4 @@
+resize2fs 1.47.0 (5-Feb-2023)
+Filesystem at /dev/sdb1 is mounted on /; on-line resizing required
+old_desc_blocks = 2, new_desc_blocks = 3
+The filesystem on /dev/sdb1 is now 6291200 (4k) blocks long.

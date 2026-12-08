@@ -1,0 +1,69 @@
+=== vgs ===
+  VG   #PV #LV #SN Attr   VSize  VFree  
+  gr01   2   1   0 wz--n- <3.99g <1020.00m
+  gr02   2   1   0 wz--n-  3.99g       0 
+  gr03   2   1   0 wz--n-  3.99g  <2.00g
+
+=== vgdisplay ===
+  --- Volume group ---
+  VG Name               gr01
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               <3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       768 / 3.00 GiB
+  Free  PE / Size       254 / 1016.00 MiB
+  VG UUID               w9FC7q-He3p-M4Kq-jGuR-2gXy-N8jc-8UcPt8
+
+  --- Volume group ---
+  VG Name               gr02
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       1022 / 3.99 GiB
+  Free  PE / Size       0 / 0   
+  VG UUID               mpZXrw-B8CN-jsax-Mehw-IDHu-QTPr-0btXB2
+
+  --- Volume group ---
+  VG Name               gr03
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       256 / 1.00 GiB
+  Free  PE / Size       766 / <2.00 GiB
+  VG UUID               YMSjTA-PLxn-QHFF-tqQA-gD8M-dOJt-cfBIju

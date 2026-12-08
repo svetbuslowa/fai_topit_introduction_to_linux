@@ -1,0 +1,13 @@
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0    2G  0 disk 
+sdb      8:16   0   20G  0 disk 
+├─sdb1   8:17   0 18.9G  0 part /
+├─sdb2   8:18   0    1K  0 part 
+└─sdb5   8:21   0  1.1G  0 part [SWAP]
+sdc      8:32   0    2G  0 disk 
+sdd      8:48   0    2G  0 disk 
+sde      8:64   0    2G  0 disk 
+sdf      8:80   0    2G  0 disk 
+sdg      8:96   0    2G  0 disk 
+sdh      8:112  0    2G  0 disk 
+sdi      8:128  0    2G  0 disk 

@@ -1,0 +1,7 @@
+Filesystem      Inodes  IUsed   IFree IUse% Mounted on
+udev            245087    426  244661    1% /dev
+tmpfs           252626    925  251701    1% /run
+/dev/sdb1      1245184  98765 1146419    8% /
+tmpfs           252626      1  252625    1% /dev/shm
+tmpfs           252626      3  252623    1% /run/lock
+tmpfs           252626     18  252608    1% /tmp

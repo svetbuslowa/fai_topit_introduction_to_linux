@@ -1,0 +1,26 @@
+TARGET                       SOURCE                      FSTYPE      OPTIONS
+/                            /dev/sdb1                   ext4        rw,relatime,errors=remount-ro
+├─/sys                       sysfs                       sysfs       rw,nosuid,nodev,noexec,relatime
+│ ├─/sys/kernel/security     securityfs                  securityfs  rw,nosuid,nodev,noexec,relatime
+│ ├─/sys/fs/cgroup           cgroup2                     cgroup2     rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot
+│ ├─/sys/fs/pstore           pstore                      pstore      rw,nosuid,nodev,noexec,relatime
+│ ├─/sys/fs/bpf              bpf                         bpf         rw,nosuid,nodev,noexec,relatime,mode=700
+│ ├─/sys/kernel/debug        debugfs                     debugfs     rw,nosuid,nodev,noexec,relatime
+│ ├─/sys/kernel/tracing      tracefs                     tracefs     rw,nosuid,nodev,noexec,relatime
+│ └─/sys/fs/fuse/connections fusectl                     fusectl     rw,nosuid,nodev,noexec,relatime
+├─/proc                      proc                        proc        rw,nosuid,nodev,noexec,relatime
+│ └─/proc/sys/fs/binfmt_misc systemd-1                   autofs      rw,relatime,fd=41,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=2304
+│   └─/proc/sys/fs/binfmt_misc binfmt_misc               binfmt_misc rw,nosuid,nodev,noexec,relatime
+├─/dev                       udev                        devtmpfs    rw,nosuid,relatime,size=980348k,nr_inodes=245087,mode=755,inode64
+│ ├─/dev/pts                 devpts                      devpts      rw,nosuid,noexec,relatime,gid=5,mode=600,ptmxmode=000
+│ ├─/dev/shm                 tmpfs                       tmpfs       rw,nosuid,nodev,inode64
+│ ├─/dev/mqueue              mqueue                      mqueue      rw,nosuid,nodev,noexec,relatime
+│ └─/dev/hugepages           hugetlbfs                   hugetlbfs   rw,nosuid,nodev,relatime,pagesize=2M
+├─/run                       tmpfs                       tmpfs       rw,nosuid,nodev,noexec,relatime,size=202104k,mode=755,inode64
+│ ├─/run/lock                tmpfs                       tmpfs       rw,nosuid,nodev,noexec,relatime,size=5120k,inode64
+│ ├─/run/credentials/systemd-journald.service tmpfs       ro,nosuid,nodev,noexec,relatime,nosymfollow,size=1024k,nr_inodes=1024,mode=700,inode64,noswap
+│ └─/run/credentials/getty@tty1.service tmpfs             ro,nosuid,nodev,noexec,relatime,nosymfollow,size=1024k,nr_inodes=1024,mode=700,inode64,noswap
+├─/mnt/vol1                  /dev/mapper/gr01-lv_linear  ext4        rw,relatime
+├─/mnt/vol2                  /dev/mapper/gr02-lv_stripe  ext4        rw,relatime,stripe=32
+├─/mnt/vol3                  /dev/mapper/gr03-lv_mirror  ext4        rw,relatime
+└─/run/user/1002             tmpfs                       tmpfs       rw,nosuid,nodev,relatime,size=202100k,nr_inodes=50525,mode=700,uid=1002,gid=1002,inode64

@@ -1,0 +1,12 @@
+Disk /dev/sdb: 25 GiB, 26843545600 bytes, 52428800 sectors
+Disk model: VBOX HARDDISK
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0xa9ecaa70
+
+Device     Boot   Start      End  Sectors  Size Id Type
+/dev/sdb1  *       2048 50331647 50329600   24G 83 Linux
+/dev/sdb2       50333694 52426751  2093058    1G  5 Extended
+/dev/sdb5       50333696 52426751  2093056 1022M 82 Linux swap / Solaris

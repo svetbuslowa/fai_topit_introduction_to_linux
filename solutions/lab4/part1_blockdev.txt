@@ -1,0 +1,4 @@
+=== blockdev --getss /dev/sdc ===
+512
+=== blockdev --getsz /dev/sdc ===
+4194304

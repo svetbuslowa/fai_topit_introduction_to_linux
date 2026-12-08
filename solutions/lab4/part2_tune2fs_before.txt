@@ -1,0 +1,3 @@
+Block count:              4967424
+Reserved block count:     248371
+Block size:               4096

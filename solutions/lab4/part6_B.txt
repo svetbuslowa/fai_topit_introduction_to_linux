@@ -1,0 +1,37 @@
+# Сценарий Б: Снапшоты
+
+# Создание снапшота
+sudo lvcreate -L 500M -s -n snap_vol1 /dev/gr01/lv_linear
+  Logical volume "snap_vol1" created.
+
+sudo lvs
+  LV         VG   Attr       LSize   Pool Origin    Data%  Meta%  Move Log Cpy%Sync Convert
+  lv_linear  gr01 owi-aos---  3.99g                                                    
+  snap_vol1  gr01 swi-a-s--- 500.00m      lv_linear  0.01                              
+  lv_stripe  gr02 -wi-ao----  3.99g                                                    
+  lv_mirror  gr03 rwi-aor---  1.00g                                    100.00          
+
+# Изменение данных в оригинале
+echo "Новая строка после снапшота" | sudo tee -a /mnt/vol1/test.txt
+echo "Ещё одна новая строка" | sudo tee -a /mnt/vol1/test.txt
+
+# Монтирование снапшота и сравнение
+sudo mkdir -p /mnt/snap
+sudo mount /dev/gr01/snap_vol1 /mnt/snap
+
+cat /mnt/snap/test.txt
+  Строка 1 для лабораторной 4
+  Строка 2 для лабораторной 4
+  Строка 3 для лабораторной 4
+  Строка 4 для лабораторной 4
+  Строка 5 для лабораторной 4
+  Строка 6 для лабораторной 4
+  Строка 7 для лабораторной 4
+  Строка 8 для лабораторной 4
+  Строка 9 для лабораторной 4
+  Строка 10 для лабораторной 4
+
+diff /mnt/vol1/test.txt /mnt/snap/test.txt
+  11,12d10
+  < Новая строка после снапшота
+  < Ещё одна новая строка
