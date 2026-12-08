@@ -1,0 +1,19 @@
+# Содержимое ~/db.env:
+MYSQL_ROOT_PASSWORD=rootpass
+MYSQL_DATABASE=wordpress
+MYSQL_USER=wpuser
+MYSQL_PASSWORD=wppass
+
+# Содержимое ~/wp.env:
+WORDPRESS_DB_HOST=wp_db
+WORDPRESS_DB_NAME=wordpress
+WORDPRESS_DB_USER=wpuser
+WORDPRESS_DB_PASSWORD=wppass
+
+# Проверка прав доступа:
+$ chmod 600 ~/db.env ~/wp.env
+$ ls -l ~/db.env ~/wp.env
+-rw------- 1 bsa-1 bsa-1  94 Dec  8 14:04 /home/bsa-1/db.env
+-rw------- 1 bsa-1 bsa-1 106 Dec  8 14:07 /home/bsa-1/wp.env
+
+Пояснение: права 600 разрешают чтение/запись только владельцу — безопасная практика для хранения паролей.

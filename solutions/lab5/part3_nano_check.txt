@@ -1,0 +1,7 @@
+# Проверка nano в исходном образе ubuntu (до commit):
+$ sudo docker run --rm ubuntu which nano
+(пустой вывод — nano отсутствует)
+
+# Проверка nano в образе, созданном через commit:
+$ sudo docker run --rm my_ubuntu_nano which nano
+/usr/bin/nano

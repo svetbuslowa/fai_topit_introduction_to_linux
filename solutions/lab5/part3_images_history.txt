@@ -1,0 +1,26 @@
+$ sudo docker images | grep -E 'my_ubuntu_nano|my-ubuntu'
+my-ubuntu:1.0           c24419db5e4c        121MB         30.4MB        
+my_ubuntu_nano:latest   1318de0f381d        238MB         74.8MB        
+
+# История образа из commit:
+$ sudo docker image history my_ubuntu_nano
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+1318de0f381d   3 minutes ago   /bin/bash                                       46.6MB    
+a8417def3fc3   2 weeks ago     umoci raw add-layer --image /home/buildd/roc…   12.3kB    Add rock control metadata
+<missing>      2 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set annotations
+<missing>      2 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set labels
+<missing>      2 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set default PATH for bare-based rock
+<missing>      2 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set default commands
+<missing>      2 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set entrypoint
+<missing>      2 weeks ago     umoci raw add-layer --image /home/buildd/roc…   117MB     
+
+# История образа из Dockerfile:
+$ sudo docker image history my-ubuntu:1.0
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+c24419db5e4c   23 seconds ago   CMD ["/bin/bash"]                               0B        buildkit.dockerfile.v0
+<missing>      23 seconds ago   RUN /bin/sh -c apt-get update && apt-get ins…   2.45MB    buildkit.dockerfile.v0
+<missing>      2 weeks ago      /bin/sh -c #(nop)  CMD ["/bin/bash"]            0B        
+<missing>      2 weeks ago      /bin/sh -c #(nop) ADD file:99999b0090aa60eb3…   87.7MB    
+<missing>      2 weeks ago      /bin/sh -c #(nop)  LABEL org.opencontainers.…   0B        
+<missing>      2 weeks ago      /bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH     0B        
+<missing>      2 weeks ago      /bin/sh -c #(nop)  ARG RELEASE                  0B        

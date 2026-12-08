@@ -1,0 +1,17 @@
+# Удаление старых контейнеров (данные в /wp/ сохраняются):
+$ sudo docker rm -f wp_db wp_web
+wp_db
+wp_web
+
+# Запуск БД с ограничениями ресурсов и env-файлом:
+$ sudo docker run -d --name wp_db --network wp_net -v /wp/db_data:/var/lib/mysql --memory=512m --cpus=0.5 --env-file ~/db.env mysql:8.0
+6fcc7362d0abc3011baeb8e04c43fd129c70b86ee13fc72292a8a98a207c3ad5
+
+Пояснение новых ключей:
+  --memory=512m   — ограничение ОЗУ до 512 МБ
+  --cpus=0.5      — ограничение CPU до 0.5 ядра
+  --env-file      — загрузка переменных окружения из файла (вместо множества -e)
+
+# Запуск WordPress с ограничениями и env-файлом:
+$ sudo docker run -d --name wp_web --network wp_net -p 8080:80 -v /wp/wp_data:/var/www/html/wp-content --memory=512m --cpus=0.5 --env-file ~/wp.env wordpress:php8.3-apache
+c78cc5c982724a418279cf70faefd9b212cf9ee2f24c50b1f7eb89a9e32f15ac

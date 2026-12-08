@@ -1,0 +1,21 @@
+$ sudo docker diff base | head -20
+C /usr
+C /usr/share
+A /usr/share/nano
+A /usr/share/nano/python.nanorc
+A /usr/share/nano/yaml.nanorc
+A /usr/share/nano/extra
+A /usr/share/nano/extra/haskell.nanorc
+A /usr/share/nano/extra/povray.nanorc
+A /usr/share/nano/extra/spec.nanorc
+A /usr/share/nano/extra/ada.nanorc
+A /usr/share/nano/extra/fortran.nanorc
+A /usr/share/nano/guile.nanorc
+A /usr/share/nano/json.nanorc
+A /usr/share/nano/nanohelp.nanorc
+A /usr/share/nano/tex.nanorc
+A /usr/share/nano/xml.nanorc
+A /usr/share/nano/autoconf.nanorc
+A /usr/share/nano/changelog.nanorc
+A /usr/share/nano/debian.nanorc
+A /usr/share/nano/ocaml.nanorc

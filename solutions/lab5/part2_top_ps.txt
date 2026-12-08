@@ -1,0 +1,13 @@
+$ sudo docker top web2
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                15028               15002               0                   11:29               ?                   00:00:00            nginx: master process nginx -g daemon off;
+101                 15075               15028               0                   11:29               ?                   00:00:00            nginx: worker process
+101                 15076               15028               0                   11:29               ?                   00:00:00            nginx: worker process
+
+$ ps -ef | grep '[n]ginx'
+root       15028   15002  0 11:29 ?        00:00:00 nginx: master process nginx -g daemon off;
+101        15075   15028  0 11:29 ?        00:00:00 nginx: worker process
+101        15076   15028  0 11:29 ?        00:00:00 nginx: worker process
+root       15463   15437  0 11:29 ?        00:00:00 nginx: master process nginx -g daemon off;
+101        15510   15463  0 11:29 ?        00:00:00 nginx: worker process
+101        15511   15463  0 11:29 ?        00:00:00 nginx: worker process

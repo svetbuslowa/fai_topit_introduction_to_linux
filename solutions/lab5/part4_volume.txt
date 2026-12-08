@@ -1,0 +1,25 @@
+$ sudo docker volume create my_data
+my_data
+$ sudo docker run -d --name d2 -v my_data:/data ubuntu sleep infinity
+$ sudo docker exec d2 sh -c 'echo "volume data" > /data/file.txt'
+$ sudo docker rm -f d2
+d2
+$ sudo docker run --rm -v my_data:/data ubuntu cat /data/file.txt
+volume data
+
+$ sudo docker volume ls
+DRIVER    VOLUME NAME
+local     my_data
+
+$ sudo docker volume inspect my_data
+[
+    {
+        "CreatedAt": "2026-12-07T13:16:33-05:00",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/my_data/_data",
+        "Name": "my_data",
+        "Options": null,
+        "Scope": "local"
+    }
+]

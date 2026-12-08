@@ -1,0 +1,16 @@
+$ sudo docker run -d --name web -p 8080:80 nginx
+92c31103c40a89070e0244da2896729af5643149dbc2c407cb29605c56a55ace
+$ curl -I http://localhost:8080
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Mon, 07 Dec 2026 18:19:17 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Thu, 19 Nov 2026 16:56:13 GMT
+Connection: keep-alive
+ETag: "6aff2a2d-380"
+Accept-Ranges: bytes
+
+$ ss -ltnp | grep 8080
+LISTEN 0      4096         0.0.0.0:8080       0.0.0.0:*                                              
+LISTEN 0      4096            [::]:8080          [::]:*

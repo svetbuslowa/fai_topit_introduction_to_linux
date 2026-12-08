@@ -1,0 +1,7 @@
+$ mkdir -p /tmp/realdir && echo "hello from host" > /tmp/realdir/test.txt
+$ sudo docker run -d --name d1 -v /tmp/realdir:/app ubuntu sleep infinity
+$ sudo docker exec d1 ls /app
+test.txt
+$ sudo docker exec d1 sh -c 'echo "from container" > /app/new.txt'
+$ ls /tmp/realdir
+new.txt  test.txt

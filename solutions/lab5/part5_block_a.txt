@@ -1,0 +1,23 @@
+# Создание сети и каталогов:
+$ sudo docker network create wp_net
+$ sudo mkdir -p /wp/db_data /wp/wp_data
+
+# Запуск базы данных:
+$ sudo docker run -d --name wp_db --network wp_net -v /wp/db_data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=rootpass -e MYSQL_DATABASE=wordpress -e MYSQL_USER=wpuser -e MYSQL_PASSWORD=wppass mysql:8.0
+e2f3f4f0542bbebf6761e67e5b6f5dd411ef732aa6dbc45fb89264fa85bd820b
+
+Пояснение ключей:
+  -d           — запуск в фоновом режиме (detached)
+  --name       — задание имени контейнера
+  --network    — подключение к пользовательской сети (для DNS-разрешения имени wp_db)
+  -v           — bind mount для сохранения данных БД на хосте
+  -e           — передача переменных окружения для инициализации БД
+
+# Запуск WordPress:
+$ sudo docker run -d --name wp_web --network wp_net -p 8080:80 -v /wp/wp_data:/var/www/html/wp-content -e WORDPRESS_DB_HOST=wp_db -e WORDPRESS_DB_NAME=wordpress -e WORDPRESS_DB_USER=wpuser -e WORDPRESS_DB_PASSWORD=wppass wordpress:php8.3-apache
+22dac05703db3ee65098090ede99cbee6d0023ad19d1ffeb5e38c83f713b22db
+
+Пояснение ключей:
+  -p 8080:80   — публикация порта 80 контейнера на порт 8080 хоста
+  -v           — сохранение плагинов, тем и медиафайлов на хосте
+  -e           — параметры подключения WordPress к БД (хост wp_db разрешается через DNS Docker)

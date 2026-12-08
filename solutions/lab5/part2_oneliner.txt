@@ -1,0 +1,21 @@
+Однострочник:
+read -rp "Введите 'I AM SURE': " x; if [ "$x" = "I AM SURE" ]; then sudo docker ps -aq | xargs -r sudo docker rm -f; else echo "CANCELED"; fi
+
+# Тест 1: Неверный ввод
+$ read -rp "Введите 'I AM SURE': " x; if [ "$x" = "I AM SURE" ]; then sudo docker ps -aq | xargs -r sudo docker rm -f; else echo "CANCELED"; fi
+Введите 'I AM SURE': nope
+CANCELED
+(контейнеры остались нетронутыми)
+
+# Тест 2: Верный ввод
+$ read -rp "Введите 'I AM SURE': " x; if [ "$x" = "I AM SURE" ]; then sudo docker ps -aq | xargs -r sudo docker rm -f; else echo "CANCELED"; fi
+Введите 'I AM SURE': I AM SURE
+f9de4903362e
+dbca9dc1d797
+(все контейнеры удалены)
+
+# Тест 3: Пустой список контейнеров
+$ read -rp "Введите 'I AM SURE': " x; if [ "$x" = "I AM SURE" ]; then sudo docker ps -aq | xargs -r sudo docker rm -f; else echo "CANCELED"; fi
+Введите 'I AM SURE': aboba
+CANCELED
+(ошибки нет благодаря флагу -r у xargs)

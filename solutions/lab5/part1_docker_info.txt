@@ -1,0 +1,5 @@
+$ docker system info (фрагмент)
+Server Version: 29.10.1
+Storage Driver: overlayfs
+Images: 3
+Containers: 2

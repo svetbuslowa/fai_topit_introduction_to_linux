@@ -1,0 +1,14 @@
+$ sudo docker stats --no-stream
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+bf35440722ac   web3      0.00%     3.375MiB / 256MiB     1.32%     1.08kB / 126B   0B / 12.3kB      3
+19db654ba49e   web2      0.00%     3.402MiB / 1.927GiB   0.17%     1.59kB / 126B   4.1kB / 16.4kB   3
+
+$ sudo docker inspect web3 | grep -E 'Memory|NanoCpus|IP'
+            "Memory": 268435456,
+            "NanoCpus": 500000000,
+            "MemoryReservation": 0,
+            "MemorySwap": 536870912,
+            "MemorySwappiness": null,
+                    "IPAMConfig": null,
+                    "IPAddress": "172.17.0.3",
+                    "IPPrefixLen": 16,

@@ -1,0 +1,19 @@
+$ sudo docker network create my_network
+802ce3a11f7ccbc783f87ed0aa50918f6b6c7de6e0bf7b731b2e17fa79b95384
+$ sudo docker run -dit --name u1 --network my_network my-ubuntu:1.0
+$ sudo docker run -dit --name u2 --network my_network my-ubuntu:1.0
+$ sudo docker exec u1 ping -c 2 u2
+PING u2 (172.18.0.3) 56(84) bytes of data.
+64 bytes from u2.my_network (172.18.0.3): icmp_seq=1 ttl=64 time=0.684 ms
+64 bytes from u2.my_network (172.18.0.3): icmp_seq=2 ttl=64 time=0.074 ms
+
+--- u2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.074/0.379/0.684/0.305 ms
+
+$ sudo docker network ls
+NETWORK ID     NAME         DRIVER    SCOPE
+1b7b9234cfdb   bridge       bridge    local
+c96047e83846   host         host      local
+802ce3a11f7c   my_network   bridge    local
+c0ace9b32909   none         null      local

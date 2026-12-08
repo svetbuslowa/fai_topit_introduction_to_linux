@@ -1,0 +1,21 @@
+# После создания web1 (без запуска):
+$ sudo docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ sudo docker ps -a
+CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS                      PORTS     NAMES
+c8e657848b4f   nginx         "/docker-entrypoint.…"   11 seconds ago   Created                               web1
+87f147b44e88   hello-world   "/hello"                 10 minutes ago   Exited (0) 10 minutes ago             relaxed_wu
+4629f30fdf52   hello-world   "/hello"                 55 minutes ago   Exited (0) 55 minutes ago             sleepy_aryabhata
+
+# После запуска web1:
+$ sudo docker ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS         PORTS     NAMES
+c8e657848b4f   nginx     "/docker-entrypoint.…"   22 minutes ago   Up 4 seconds   80/tcp    web1
+
+# После остановки web1:
+$ sudo docker ps -a
+CONTAINER ID   IMAGE         COMMAND                  CREATED             STATUS                         PORTS     NAMES
+c8e657848b4f   nginx         "/docker-entrypoint.…"   22 minutes ago      Exited (0) 3 seconds ago                 web1
+87f147b44e88   hello-world   "/hello"                 32 minutes ago      Exited (0) 32 minutes ago                relaxed_wu
+4629f30fdf52   hello-world   "/hello"                 About an hour ago   Exited (0) About an hour ago             sleepy_aryabhata

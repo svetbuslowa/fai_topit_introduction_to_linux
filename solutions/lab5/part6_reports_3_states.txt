@@ -1,0 +1,46 @@
+=== СОСТОЯНИЕ 1: Docker работает, контейнеры запущены ===
+$ sudo ~/script_passport_v5.sh /tmp/report_state1.txt /tmp/script_v5.log
+$ cat /tmp/report_state1.txt | grep -A 20 "Docker Inventory"
+
+=== Docker Inventory (v5) ===
+Статус службы docker: active
+--- Версии ---
+Client: 29.10.1 | Server: 29.10.1
+--- Образы ---
+my-ubuntu    1.0            c24419db5e4c  121MB
+wordpress    php8.3-apache  5514072bf6fa  1.12GB
+nginx        latest         6a3df739b631  243MB
+mysql        8.0            7dcddc01f13b  1.1GB
+hello-world  latest         1e4c05b897a7  25.9kB
+ubuntu       latest         a8417def3fc3  163MB
+--- Запущенные контейнеры ---
+c78cc5c98272  wp_web  wordpress:php8.3-apache  Up 12 minutes
+6fcc7362d0ab  wp_db   mysql:8.0                Up 12 minutes
+
+=== СОСТОЯНИЕ 2: Docker остановлен ===
+$ sudo systemctl stop docker docker.socket
+$ sudo ~/script_passport_v5.sh /tmp/report_state2.txt /tmp/script_v5.log
+$ cat /tmp/report_state2.txt | grep -A 5 "Docker Inventory"
+
+=== Docker Inventory (v5) ===
+Статус службы docker: inactive
+Служба не активна, информация о контейнерах и образах недоступна.
+
+=== СОСТОЯНИЕ 3: Docker запущен, контейнеров нет ===
+$ sudo systemctl start docker docker.socket
+$ sudo ~/script_passport_v5.sh /tmp/report_state3.txt /tmp/script_v5.log
+$ cat /tmp/report_state3.txt | grep -A 20 "Docker Inventory"
+
+=== Docker Inventory (v5) ===
+Статус службы docker: active
+--- Версии ---
+Client: 29.10.1 | Server: 29.10.1
+--- Образы ---
+my-ubuntu    1.0            c24419db5e4c  121MB
+wordpress    php8.3-apache  5514072bf6fa  1.12GB
+nginx        latest         6a3df739b631  243MB
+mysql        8.0            7dcddc01f13b  1.1GB
+hello-world  latest         1e4c05b897a7  25.9kB
+ubuntu       latest         a8417def3fc3  163MB
+--- Запущенные контейнеры ---
+Запущенных контейнеров нет

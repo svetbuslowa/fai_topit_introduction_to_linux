@@ -1,0 +1,21 @@
+$ sudo docker ps
+CONTAINER ID   IMAGE                     COMMAND                  CREATED          STATUS          PORTS                                     NAMES
+c78cc5c98272   wordpress:php8.3-apache   "docker-entrypoint.s…"   35 seconds ago   Up 34 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   wp_web
+6fcc7362d0ab   mysql:8.0                 "docker-entrypoint.s…"   39 seconds ago   Up 39 seconds   3306/tcp, 33060/tcp                       wp_db
+
+$ curl -I http://localhost:8080
+HTTP/1.1 200 OK
+Date: Tue, 08 Dec 2026 19:08:38 GMT
+Server: Apache/2.4.71 (Debian)
+X-Powered-By: PHP/8.3.37
+Link: <http://127.0.0.1:8080/index.php?rest_route=/>; rel="https://api.w.org/"
+Content-Type: text/html; charset=UTF-8
+
+$ sudo docker inspect wp_db | grep -E 'Memory|NanoCpus'
+            "Memory": 536870912,
+            "NanoCpus": 500000000,
+            "MemoryReservation": 0,
+            "MemorySwap": 1073741824,
+            "MemorySwappiness": null,
+
+Пояснение: 536870912 байт = 512 МБ, 500000000 нано-CPU = 0.5 ядра.
